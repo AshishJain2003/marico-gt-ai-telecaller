@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GT Telecaller · AI sales agent</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%236d6af8'/><stop offset='1' stop-color='%23a855f7'/></linearGradient></defs><rect width='32' height='32' rx='9' fill='url(%23g)'/><path d='M11 9c1 0 2 2.5 2 3.5S11.5 14 11.5 14a9 9 0 0 0 6.5 6.5s.5-1.5 1.5-1.5S23 20 23 21s-1.5 3-3 3C14 24 8 18 8 12c0-1.5 2-3 3-3z' fill='white'/></svg>">
+<link rel="stylesheet" href="/static/styles.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";</script>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<aside class="sidebar">
+  <a class="brand" href="#plan">
+    <span class="brand-mark"><i data-lucide="phone-call"></i></span>
+    <span><b>GT Telecaller</b><small>AI sales agent</small></span>
+  </a>
+  <nav id="nav">
+    <a href="#plan" data-page="plan"><i data-lucide="layout-dashboard"></i><span>Today</span></a>
+    <a href="#call" data-page="call"><i data-lucide="audio-lines"></i><span>Call studio</span><em id="nav-live" class="live-dot" hidden></em></a>
+    <a href="#records" data-page="records"><i data-lucide="database"></i><span>Records</span></a>
+    <a href="#dq" data-page="dq"><i data-lucide="shield-check"></i><span>Data quality</span></a>
+    <span class="nav-glider" aria-hidden="true"></span>
+  </nav>
+  <button class="palette-btn" id="open-palette"><i data-lucide="search"></i><span>Jump to…</span><kbd>⌘K</kbd></button>
+  <div class="side-foot">
+    <div class="sys" id="sys">
+      <div class="sys-row"><span class="dot"></span><span>Connecting…</span></div>
+    </div>
+    <button class="icon-btn" id="theme" title="Toggle light / dark"><i data-lucide="sun-moon"></i></button>
+  </div>
+</aside>
+
+<main id="main">
+<!-- =========================== TODAY =========================== -->
+<section class="page" id="page-plan" data-page="plan">
+  <div class="hero" data-anim>
+    <div class="hero-text">
+      <span class="eyebrow"><i data-lucide="calendar-days"></i><span id="hero-date">—</span></span>
+      <h1>Today's calls, <span class="grad">ranked by need</span></h1>
+      <p id="hero-sub">Loading the plan…</p>
+      <div class="hero-actions">
+        <button class="btn primary lg" id="call-next"><i data-lucide="phone-outgoing"></i>Call the top shop</button>
+        <button class="btn ghost" id="reset"><i data-lucide="rotate-ccw"></i>Reset demo data</button>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orbit"><span></span><span></span><span></span></div>
+      <div class="hero-phone"><i data-lucide="phone"></i></div>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid-2">
+    <div class="card" data-anim>
+      <div class="card-head">
+        <div><h3>Call schedule</h3><p class="sub">Each call sits inside the shop's preferred window · click a bar to filter</p></div>
+      </div>
+      <div class="chart" id="slots"></div>
+    </div>
+    <div class="card" data-anim>
+      <div class="card-head"><div><h3>How priority is scored</h3><p class="sub">Deterministic: same data, same order</p></div></div>
+      <div class="weights" id="weights"></div>
+      <p class="note"><i data-lucide="ban"></i>Do-not-call shops are never dialled.</p>
+    </div>
+  </div>
+
+  <div class="card" data-anim>
+    <div class="card-head wrap">
+      <div><h3>Call queue</h3><p class="sub" id="queue-sub">—</p></div>
+      <div class="toolbar">
+        <div class="search"><i data-lucide="search"></i><input id="q-search" type="search" placeholder="Shop, city or ID"></div>
+        <div class="seg" id="q-seg">
+          <button data-f="all" class="on">All</button><button data-f="overdue">Overdue</button><button data-f="value">High value</button>
+        </div>
+      </div>
+    </div>
+    <div class="chips" id="q-langs"></div>
+    <div class="queue" id="queue"></div>
+    <div class="queue-foot">
+      <span class="sub" id="q-count"></span>
+      <button class="btn ghost sm" id="q-more">Show more</button>
+    </div>
+    <details class="blocked" id="blocked">
+      <summary><i data-lucide="shield-ban"></i>Not in today's queue <span class="pill" id="blocked-n">0</span></summary>
+      <div id="blocked-list"></div>
+    </details>
+  </div>
+</section>
+
+<!-- =========================== CALL STUDIO =========================== -->
+<section class="page" id="page-call" data-page="call">
+  <div class="studio">
+    <div class="card convo" data-anim>
+      <div class="call-head">
+        <button class="who" id="pick-retailer" title="Change shop">
+          <span class="avatar xl" id="who-av">?</span>
+          <span class="who-text"><b id="who-name">Choose a shop</b><small id="who-sub">Click to pick from the list</small></span>
+          <i data-lucide="chevrons-up-down" class="who-caret"></i>
+        </button>
+        <div class="call-meta">
+          <span class="status" id="call-status"><i></i><span>Ready</span></span>
+          <span class="timer" id="call-timer">00:00</span>
+        </div>
+      </div>
+      <div class="call-controls">
+        <div class="seg" id="mode-seg">
+          <button data-mode="text" class="on"><i data-lucide="keyboard"></i>Text</button>
+          <button data-mode="voice"><i data-lucide="mic"></i>Voice</button>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn primary" id="start-call"><i data-lucide="phone"></i>Start call</button>
+        <button class="btn danger" id="end-call" hidden><i data-lucide="phone-off"></i>End call</button>
+      </div>
+
+      <div class="transcript" id="transcript">
+        <div class="empty" id="convo-empty">
+          <div class="pulse-ring"><i data-lucide="phone-call"></i></div>
+          <h4>Ready when you are</h4>
+          <p>Start the call, then type what the shopkeeper says or tap a suggested reply.<br>The agent answers in the shopkeeper's language and builds the order live.</p>
+        </div>
+      </div>
+
+      <div class="quick" id="quick"></div>
+      <div class="composer" id="composer">
+        <input id="user-input" placeholder="Type what the shopkeeper says…" autocomplete="off" disabled>
+        <button class="mic" id="mic" title="Hold to talk" disabled><i data-lucide="mic"></i><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></button>
+        <button class="send" id="send" title="Send (Enter)" disabled><i data-lucide="arrow-up"></i></button>
+      </div>
+      <div class="composer-foot">
+        <details class="sim">
+          <summary><i data-lucide="sliders-horizontal"></i>Simulation</summary>
+          <div class="sim-body">
+            <label class="switch"><input type="checkbox" id="conf-on"><span></span>Simulate unclear speech</label>
+            <input type="range" id="conf" min="0" max="1" step="0.05" value="0.4"><b id="conf-val">40%</b>
+            <label class="lbl">Language
+              <select id="lang-override"><option value="">auto</option><option>hi-IN</option><option>en-IN</option><option>ta-IN</option><option>te-IN</option><option>mr-IN</option><option>gu-IN</option><option>kn-IN</option><option>ml-IN</option><option>bn-IN</option><option>od-IN</option></select>
+            </label>
+          </div>
+        </details>
+        <div class="metrics" id="metrics"></div>
+      </div>
+    </div>
+
+    <div class="side-col">
+      <div class="card order" data-anim>
+        <div class="card-head">
+          <div><h3>Order</h3><p class="sub" id="order-sub">Builds as the shopkeeper speaks</p></div>
+          <span class="state-chip" id="order-state">Draft</span>
+        </div>
+        <ol class="stepper" id="stepper">
+          <li data-s="DRAFT"><i></i><span>Draft</span></li>
+          <li data-s="READ_BACK"><i></i><span>Read back</span></li>
+          <li data-s="CONFIRMED"><i></i><span>Confirmed</span></li>
+          <li data-s="SUBMITTED"><i></i><span>Sent</span></li>
+        </ol>
+        <div class="receipt" id="cart"></div>
+        <div class="total"><span>Total <small>at distributor billing price</small></span><b id="cart-total">₹0</b></div>
+        <div class="flags" id="flags"></div>
+        <div class="outcome" id="outcome" hidden></div>
+      </div>
+
+      <div class="card tabs-card" data-anim>
+        <div class="tabs" id="side-tabs">
+          <button data-t="brief" class="on"><i data-lucide="notebook-text"></i>Pre-call brief</button>
+          <button data-t="activity"><i data-lucide="activity"></i>Agent activity <span class="pill" id="act-n" hidden>0</span></button>
+          <span class="tab-glider" aria-hidden="true"></span>
+        </div>
+        <div class="tab-body" id="tab-brief"></div>
+        <div class="tab-body" id="tab-activity" hidden>
+          <div class="timeline" id="timeline"><p class="muted center pad">Every action the agent takes (stock checks, adding items, read-back) appears here, with what the rules engine allowed or blocked.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== RECORDS =========================== -->
+<section class="page" id="page-records" data-page="records">
+  <div class="page-head" data-anim>
+    <div><h1>Records</h1><p>Everything the agent wrote down: orders, callbacks, complaints, lost sales and more.</p></div>
+    <div class="row">
+      <button class="btn ghost" id="refresh-records"><i data-lucide="refresh-cw"></i>Refresh</button>
+      <a class="btn primary" href="/api/exports/orders.csv"><i data-lucide="download"></i>Orders CSV</a>
+    </div>
+  </div>
+  <div class="kinds" id="kinds" data-anim></div>
+  <div class="card" data-anim>
+    <div class="card-head wrap">
+      <div><h3 id="rec-title">Orders</h3><p class="sub" id="rec-sub"></p></div>
+      <div class="search"><i data-lucide="search"></i><input id="rec-search" type="search" placeholder="Filter rows"></div>
+    </div>
+    <div class="table-wrap" id="records"></div>
+  </div>
+  <div class="card" data-anim>
+    <div class="card-head"><div><h3>Calls</h3><p class="sub">Click a call to replay its transcript</p></div></div>
+    <div class="table-wrap" id="calls"></div>
+  </div>
+</section>
+
+<!-- =========================== DATA QUALITY =========================== -->
+<section class="page" id="page-dq" data-page="dq">
+  <div class="page-head" data-anim>
+    <div><h1>Data quality</h1><p>Issues found automatically while loading the Excel data, and how the prototype handles each one.</p></div>
+  </div>
+  <div class="kpis" id="dq-kpis"></div>
+  <div class="chips" id="dq-filter" data-anim></div>
+  <div class="dq-grid" id="dq"></div>
+</section>
+</main>
+
+<!-- drawer -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head"><div id="drawer-title"></div><button class="icon-btn" id="drawer-close"><i data-lucide="x"></i></button></div>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="drawer-foot" id="drawer-foot"></div>
+</aside>
+
+<!-- command palette -->
+<div class="palette" id="palette" hidden>
+  <div class="palette-box">
+    <div class="palette-input"><i data-lucide="search"></i><input id="palette-input" placeholder="Search shops, pages, actions…" autocomplete="off"><kbd>esc</kbd></div>
+    <div class="palette-list" id="palette-list"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script src="/static/vendor/gsap.min.js"></script>
+<script src="/static/vendor/Flip.min.js"></script>
+<script src="/static/vendor/lucide.min.js"></script>
+<script src="/static/audio.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

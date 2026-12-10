@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.env
+data/marico.db*
+outputs/
+tests/reports/*.json
+.pytest_cache/
+.DS_Store
+*.pyc

@@ -1,0 +1,47 @@
+# Product vocabulary for the resolver. The LLM passes English/Hinglish-normalised phrases.
+brands:
+  parachute: [parachute, parashoot, parachut, "पैराशूट"]
+  saffola: [saffola, safola, saffolla, "सफोला"]
+  livon: [livon, leevon, "लिवोन"]
+  set wet: [set wet, setwet, "set-wet", "सेट वेट"]
+  nihar: [nihar, nihaar, nihar naturals, "निहार"]
+
+# variant keyword -> SKUs carrying that variant (matched as phrases)
+variants:
+  coconut oil: [P001, P002, P003, P017, P018]
+  nariyal tel: [P001, P002, P003, P017, P018]
+  oil: [P001, P002, P003, P004, P005, P006, P007, P008, P017, P018]
+  advansed: [P004, P005]
+  advanced: [P004, P005]
+  jasmine: [P004]
+  chameli: [P004]
+  aloe vera: [P005]
+  aloe: [P005]
+  gold: [P006, P007]
+  active: [P008]
+  oats: [P009, P010, P011]
+  masala oats: [P011]
+  masala: [P011]
+  sachet: [P011]
+  serum: [P012, P013]
+  gel: [P014]
+  hair gel: [P014]
+  deo: [P015]
+  deodorant: [P015]
+  spray: [P015]
+  hair cream: [P016]
+  cream: [P016]
+  honey: [P019]
+  shahad: [P019]
+  peanut butter: [P020]
+  peanut: [P020]
+
+# "plain" product lines: when a variant word isn't said, prefer these over variants
+plain_default:
+  parachute: [P001, P002, P003]
+  nihar: [P017, P018]
+
+size_words:
+  small: [small, chhota, chhoti, chota, choti, little, mini]
+  big: [big, bada, badi, large, bigger, jumbo]
+  medium: [medium, beech, beech wala, middle, mid]

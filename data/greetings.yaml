@@ -1,0 +1,13 @@
+# Templated opening lines: AI disclosure + shop name only (no private data before verification).
+# Hindi and English verified; other languages are best-effort translations - have a native speaker review before a live demo.
+Hindi: "नमस्ते! मैं Marico की तरफ़ से AI sales assistant बोल रही हूँ। क्या मेरी बात {shop} से हो रही है? आपके order के लिए दो मिनट बात कर सकते हैं?"
+English: "Hello! This is Marico's AI sales assistant calling. Am I speaking with {shop}? Do you have two minutes for your order?"
+Tamil: "வணக்கம்! நான் Marico-வின் AI sales assistant பேசுகிறேன். {shop} கடையுடன் பேசுகிறேனா? உங்கள் order-க்காக இரண்டு நிமிடம் பேசலாமா?"
+Telugu: "నమస్కారం! నేను Marico నుండి AI sales assistant ని మాట్లాడుతున్నాను. నేను {shop} తో మాట్లాడుతున్నానా? మీ order కోసం రెండు నిమిషాలు మాట్లాడవచ్చా?"
+Kannada: "ನಮಸ್ಕಾರ! ನಾನು Marico ಕಡೆಯಿಂದ AI sales assistant ಮಾತನಾಡುತ್ತಿದ್ದೇನೆ. ನಾನು {shop} ಜೊತೆ ಮಾತನಾಡುತ್ತಿದ್ದೇನೆಯೇ? ನಿಮ್ಮ order ಗಾಗಿ ಎರಡು ನಿಮಿಷ ಮಾತನಾಡಬಹುದೇ?"
+Malayalam: "നമസ്കാരം! ഞാൻ Marico-യുടെ AI sales assistant ആണ് സംസാരിക്കുന്നത്. {shop} ആണോ? നിങ്ങളുടെ order-നായി രണ്ട് മിനിറ്റ് സംസാരിക്കാമോ?"
+Marathi: "नमस्कार! मी Marico कडून AI sales assistant बोलत आहे. मी {shop} शी बोलत आहे का? तुमच्या order साठी दोन मिनिटं बोलू शकतो का?"
+Gujarati: "નમસ્તે! હું Marico તરફથી AI sales assistant બોલું છું. શું હું {shop} સાથે વાત કરું છું? તમારા order માટે બે મિનિટ વાત કરી શકીએ?"
+Bengali: "নমস্কার! আমি Marico-র AI sales assistant বলছি। আমি কি {shop}-এর সঙ্গে কথা বলছি? আপনার order-এর জন্য দুই মিনিট কথা বলা যাবে?"
+Odia: "ନମସ୍କାର! ମୁଁ Marico ତରଫରୁ AI sales assistant କହୁଛି। ମୁଁ କଣ {shop} ସହ କଥା ହେଉଛି? ଆପଣଙ୍କ order ପାଇଁ ଦୁଇ ମିନିଟ୍ କଥା ହୋଇପାରିବା କି?"
+Assamese: "নমস্কাৰ! মই Marico-ৰ AI sales assistant কৈছোঁ। মই {shop}-ৰ সৈতে কথা পাতিছোঁ নেকি? আপোনাৰ order-ৰ বাবে দুই মিনিট কথা পাতিব পাৰিমনে?"
