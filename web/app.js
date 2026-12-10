@@ -359,22 +359,64 @@ function showSideTab(t) {
 }
 $("#side-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showSideTab(b.dataset.t); });
 
+// Suggested shopkeeper replies, one set per language the shops use (product names stay in English, as spoken).
+const SWITCH_EN = ["english", "Can we continue in English please?"], SWITCH_HI = ["hindi", "Hindi mein baat kar sakte ho?"];
 const QUICK = {
   Hindi: [["verify", "Haan bolo, main hi maalik hoon"], ["order", "Saffola Gold 5 litre 6 bhej do"], ["boxes", "Parachute 500 ml 10 box chahiye"],
     ["litres", "Saffola Gold 10 litre bhej do"], ["change", "Nahi, Saffola 4 hi kar do"], ["what's new", "Aur kya naya hai?"],
-    ["complaint", "Pichhle order mein 2 bottle toot ke aaye the"], ["english", "Can we continue in English please?"],
+    ["complaint", "Pichhle order mein 2 bottle toot ke aaye the"], SWITCH_EN,
     ["callback", "Abhi busy hoon, kal shaam 5 baje call karna"], ["done", "Bas itna hi"], ["confirm", "Haan sahi hai, confirm karo"],
     ["decline", "Is baar kuch nahi chahiye"], ["discount", "Kuch discount milega kya?"], ["do-not-call", "Mujhe dobara call mat karna"]],
   English: [["verify", "Yes, I'm the owner, go ahead"], ["order", "Send 6 Saffola Gold 5 litre"], ["boxes", "I need 10 boxes of Parachute 500 ml"],
     ["change", "Actually make it 4"], ["complaint", "Last order two bottles were broken"], ["callback", "I'm busy, call me tomorrow at 5 pm"],
-    ["done", "That's all"], ["confirm", "Yes, that's correct, confirm it"], ["decline", "Nothing this time"]],
-  Tamil: [["verify", "ஆமா, நான் தான் ஓனர், சொல்லுங்க"], ["order", "Parachute 200 ml 5 pieces வேணும்"], ["done", "அவ்வளவு தான்"],
-    ["confirm", "சரி, confirm பண்ணுங்க"], ["hindi", "Hindi mein baat kar sakte ho?"], ["callback", "இப்போ busy, நாளைக்கு சாயங்காலம் call பண்ணுங்க"]],
+    ["done", "That's all"], ["confirm", "Yes, that's correct, confirm it"], ["decline", "Nothing this time"], SWITCH_HI],
+  Tamil: [["verify", "ஆமா, நான் தான் ஓனர், சொல்லுங்க"], ["order", "Saffola Gold 5 litre 6 அனுப்புங்க"], ["out of stock", "Parachute 200 ml 5 pieces வேணும்"],
+    ["boxes", "Parachute 500 ml 10 box வேணும்"], ["change", "இல்ல, Saffola 4 மட்டும் போதும்"], ["complaint", "போன order-ல 2 bottle உடைஞ்சு வந்துச்சு"],
+    ["callback", "இப்போ busy, நாளைக்கு சாயங்காலம் 5 மணிக்கு call பண்ணுங்க"], ["done", "அவ்வளவு தான்"], ["confirm", "சரி, confirm பண்ணுங்க"],
+    ["decline", "இந்த தடவை எதுவும் வேண்டாம்"], SWITCH_EN, SWITCH_HI],
+  Telugu: [["verify", "అవును, నేనే ఓనర్ ని, చెప్పండి"], ["order", "Saffola Gold 5 litre 6 పంపండి"], ["boxes", "Parachute 500 ml 10 boxes కావాలి"],
+    ["change", "లేదు, Saffola 4 మాత్రమే చేయండి"], ["complaint", "పోయిన order లో 2 bottles పగిలిపోయి వచ్చాయి"],
+    ["callback", "ఇప్పుడు busy గా ఉన్నాను, రేపు సాయంత్రం 5 గంటలకి call చేయండి"], ["done", "అంతే, ఇంకేమీ వద్దు"], ["confirm", "సరే, confirm చేయండి"],
+    ["decline", "ఈసారి ఏమీ వద్దు"], SWITCH_EN, SWITCH_HI],
+  Marathi: [["verify", "हो, मीच मालक आहे, बोला"], ["order", "Saffola Gold 5 litre 6 पाठवा"], ["boxes", "Parachute 500 ml चे 10 box हवेत"],
+    ["change", "नाही, Saffola 4 च करा"], ["complaint", "मागच्या order मध्ये 2 bottle फुटलेल्या आल्या होत्या"],
+    ["callback", "आता busy आहे, उद्या संध्याकाळी 5 वाजता call करा"], ["done", "बस, एवढंच"], ["confirm", "हो, बरोबर आहे, confirm करा"],
+    ["decline", "या वेळी काही नको"], SWITCH_HI, SWITCH_EN],
+  Gujarati: [["verify", "હા, હું જ માલિક છું, બોલો"], ["order", "Saffola Gold 5 litre 6 મોકલો"], ["boxes", "Parachute 500 ml ના 10 box જોઈએ"],
+    ["change", "ના, Saffola 4 જ કરો"], ["complaint", "ગયા order માં 2 bottle તૂટેલી આવી હતી"],
+    ["callback", "અત્યારે busy છું, કાલે સાંજે 5 વાગ્યે call કરજો"], ["done", "બસ, આટલું જ"], ["confirm", "હા, બરાબર છે, confirm કરો"],
+    ["decline", "આ વખતે કંઈ નથી જોઈતું"], SWITCH_HI, SWITCH_EN],
+  Kannada: [["verify", "ಹೌದು, ನಾನೇ ಓನರ್, ಹೇಳಿ"], ["order", "Saffola Gold 5 litre 6 ಕಳುಹಿಸಿ"], ["boxes", "Parachute 500 ml 10 box ಬೇಕು"],
+    ["change", "ಇಲ್ಲ, Saffola 4 ಮಾತ್ರ ಮಾಡಿ"], ["complaint", "ಹಿಂದಿನ order ನಲ್ಲಿ 2 bottle ಒಡೆದು ಬಂದಿದ್ದವು"],
+    ["callback", "ಈಗ busy ಇದ್ದೀನಿ, ನಾಳೆ ಸಂಜೆ 5 ಗಂಟೆಗೆ call ಮಾಡಿ"], ["done", "ಅಷ್ಟೇ, ಬೇರೆ ಏನೂ ಬೇಡ"], ["confirm", "ಸರಿ, confirm ಮಾಡಿ"],
+    ["decline", "ಈ ಸಲ ಏನೂ ಬೇಡ"], SWITCH_EN, SWITCH_HI],
+  Malayalam: [["verify", "അതെ, ഞാൻ തന്നെയാണ് ഓണർ, പറഞ്ഞോളൂ"], ["order", "Saffola Gold 5 litre 6 എണ്ണം അയക്കൂ"], ["boxes", "Parachute 500 ml 10 box വേണം"],
+    ["change", "അല്ല, Saffola 4 മാത്രം മതി"], ["complaint", "കഴിഞ്ഞ order-ൽ 2 bottle പൊട്ടിയാണ് വന്നത്"],
+    ["callback", "ഇപ്പോൾ busy ആണ്, നാളെ വൈകുന്നേരം 5 മണിക്ക് call ചെയ്യൂ"], ["done", "അത്രയേ ഉള്ളൂ"], ["confirm", "ശരി, confirm ചെയ്തോളൂ"],
+    ["decline", "ഇത്തവണ ഒന്നും വേണ്ട"], SWITCH_EN, SWITCH_HI],
+  Bengali: [["verify", "হ্যাঁ, আমিই মালিক, বলুন"], ["order", "Saffola Gold 5 litre 6টা পাঠান"], ["boxes", "Parachute 500 ml 10 box লাগবে"],
+    ["change", "না, Saffola 4টাই করুন"], ["complaint", "আগের order-এ 2টো bottle ভাঙা এসেছিল"],
+    ["callback", "এখন busy আছি, কাল সন্ধ্যা 5টায় call করবেন"], ["done", "ব্যস, এইটুকুই"], ["confirm", "হ্যাঁ, ঠিক আছে, confirm করুন"],
+    ["decline", "এবার কিছু লাগবে না"], SWITCH_HI, SWITCH_EN],
+  Odia: [["verify", "ହଁ, ମୁଁ ହିଁ ମାଲିକ, କୁହନ୍ତୁ"], ["order", "Saffola Gold 5 litre 6ଟା ପଠାନ୍ତୁ"], ["boxes", "Parachute 500 ml 10 box ଦରକାର"],
+    ["change", "ନା, Saffola 4ଟା କରନ୍ତୁ"], ["complaint", "ଗତ order ରେ 2ଟା bottle ଭାଙ୍ଗି ଆସିଥିଲା"],
+    ["callback", "ଏବେ busy ଅଛି, କାଲି ସନ୍ଧ୍ୟା 5ଟାରେ call କରନ୍ତୁ"], ["done", "ବାସ୍, ଏତିକି"], ["confirm", "ହଁ, ଠିକ୍ ଅଛି, confirm କରନ୍ତୁ"],
+    ["decline", "ଏଥର କିଛି ଦରକାର ନାହିଁ"], SWITCH_HI, SWITCH_EN],
+  Assamese: [["verify", "হয়, মই মালিক, কওক"], ["order", "Saffola Gold 5 litre 6টা পঠিয়াই দিয়ক"], ["boxes", "Parachute 500 ml 10 box লাগে"],
+    ["change", "নহয়, Saffola 4টাহে কৰক"], ["complaint", "যোৱা order-ত 2টা bottle ভগা আহিছিল"],
+    ["callback", "এতিয়া busy আছোঁ, কাইলৈ সন্ধিয়া 5 বজাত call কৰিব"], ["done", "বাছ, ইমানেই"], ["confirm", "হয়, ঠিক আছে, confirm কৰক"],
+    ["decline", "এইবাৰ একো নালাগে"], SWITCH_HI, SWITCH_EN],
 };
+const CODE_LANG = { "hi-IN": "Hindi", "en-IN": "English", "ta-IN": "Tamil", "te-IN": "Telugu", "mr-IN": "Marathi", "gu-IN": "Gujarati",
+  "kn-IN": "Kannada", "ml-IN": "Malayalam", "bn-IN": "Bengali", "od-IN": "Odia", "as-IN": "Assamese" };
 function setQuick(lang) {
-  const list = QUICK[lang] || [...QUICK.Hindi.slice(0, 1), ...QUICK.English];
-  $("#quick").innerHTML = list.map(([k, t]) => `<button class="qr" data-text="${esc(t)}" ${S.callId && !S.waiting ? "" : "disabled"}><span>${esc(k)}</span>${esc(t)}</button>`).join("");
+  if (!QUICK[lang]) lang = "English";
+  S.quickLang = lang;
+  $("#quick").innerHTML = QUICK[lang].map(([k, t]) => `<button class="qr" data-text="${esc(t)}" ${S.callId && !S.waiting ? "" : "disabled"}><span>${esc(k)}</span>${esc(t)}</button>`).join("");
+  $("#quick").scrollLeft = 0;
 }
+// Follow the conversation: when the agent replies in another language, suggest replies in that language.
+function followQuickLang(code) { const l = CODE_LANG[code]; if (l && l !== S.quickLang) setQuick(l); }
 $("#quick").addEventListener("click", e => {
   const c = e.target.closest(".qr"); if (!c || c.disabled) return;
   $("#user-input").value = c.dataset.text;
@@ -462,7 +504,7 @@ function subscribe() {
     const ev = JSON.parse(m.data), d = ev.data;
     switch (ev.kind) {
       case "turn":
-        if (d.role === "assistant") { $("#typing")?.remove(); if (S.streamEl) { S.streamEl.remove(); S.streamEl = null; } }
+        if (d.role === "assistant") { $("#typing")?.remove(); if (S.streamEl) { S.streamEl.remove(); S.streamEl = null; }  followQuickLang(d.lang); }
         addMsg(d.role, d.text, [d.lang, d.stt_conf != null ? `heard ${Math.round(d.stt_conf * 100)}%` : null, d.latency_ms ? (d.latency_ms / 1000).toFixed(1) + "s" : null].filter(Boolean));
         if (d.role === "user") setWaiting(true);
         break;
